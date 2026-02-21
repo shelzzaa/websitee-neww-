@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Manage Users</h1>
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u['id'] }}</td>
+      <td>{{ u['name'] }}</td>
+      <td>{{ u['email'] }}</td>
+      <td>{{ 'Admin' if u['is_admin'] else 'Customer' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

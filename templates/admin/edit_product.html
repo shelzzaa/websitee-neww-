@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Edit Product #{{ product['id'] }}</h1>
+<form method="post" class="form">
+  <label>Name <input name="name" value="{{ product['name'] }}" required /></label>
+  <label>Price <input name="price" type="number" step="0.01" value="{{ product['price'] }}" required /></label>
+  <label>Image URL <input name="image" value="{{ product['image'] }}" /></label>
+  <label>Description <textarea name="description">{{ product['description'] }}</textarea></label>
+  <button class="btn" type="submit">Save</button>
+</form>
+{% endblock %}

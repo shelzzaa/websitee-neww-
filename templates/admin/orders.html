@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Manage Orders</h1>
+<table>
+  <thead><tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Update</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td>#{{ o['id'] }}</td>
+      <td>{{ o['customer'] }} ({{ o['email'] }})</td>
+      <td>₹{{ '%.2f'|format(o['total_amount']) }}</td>
+      <td>{{ o['status'] }}</td>
+      <td>
+        <form method="post" class="row">
+          <input type="hidden" name="order_id" value="{{ o['id'] }}" />
+          <select name="status">
+            {% for status in ['Placed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'] %}
+              <option value="{{ status }}" {% if o['status']==status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-small" type="submit">Save</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No orders yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

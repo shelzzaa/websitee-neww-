@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to Shree Jii Clothing</h1>
+  <p>Premium ethnic styles for every celebration.</p>
+  <a class="btn" href="{{ url_for('products') }}">Shop Now</a>
+</section>
+
+<h2>Featured Products</h2>
+<div class="grid">
+  {% for p in products %}
+    <article class="card">
+      <img src="{{ p['image'] }}" alt="{{ p['name'] }}" />
+      <h3>{{ p['name'] }}</h3>
+      <p>₹{{ '%.2f'|format(p['price']) }}</p>
+      <a class="btn btn-small" href="{{ url_for('product_detail', product_id=p['id']) }}">View</a>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}
