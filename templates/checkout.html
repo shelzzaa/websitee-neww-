@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Checkout</h1>
+<p>Review your items and place order.</p>
+<ul>
+{% for item in items %}
+  <li>{{ item['product']['name'] }} x {{ item['qty'] }} - ₹{{ '%.2f'|format(item['subtotal']) }}</li>
+{% endfor %}
+</ul>
+<p class="price">Grand Total: ₹{{ '%.2f'|format(total) }}</p>
+<form method="post">
+  <button class="btn" type="submit">Place Order</button>
+</form>
+{% endblock %}

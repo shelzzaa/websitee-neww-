@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="grid grid4">
+  <div class="card"><h3>Products</h3><p>{{ stats['products'] }}</p></div>
+  <div class="card"><h3>Orders</h3><p>{{ stats['orders'] }}</p></div>
+  <div class="card"><h3>Users</h3><p>{{ stats['users'] }}</p></div>
+  <div class="card"><h3>Sales</h3><p>₹{{ '%.2f'|format(stats['sales']) }}</p></div>
+</div>
+<p>
+  <a class="btn btn-small" href="{{ url_for('admin_products') }}">Manage Products</a>
+  <a class="btn btn-small" href="{{ url_for('admin_orders') }}">Manage Orders</a>
+  <a class="btn btn-small" href="{{ url_for('admin_users') }}">Manage Users</a>
+  <a class="btn btn-small" href="{{ url_for('admin_reports') }}">Sales Reports</a>
+</p>
+{% endblock %}

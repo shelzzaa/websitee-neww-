@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Order Tracking</h1>
+<table>
+  <thead><tr><th>Order ID</th><th>Total</th><th>Status</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for order in orders %}
+    <tr>
+      <td>#{{ order['id'] }}</td>
+      <td>₹{{ '%.2f'|format(order['total_amount']) }}</td>
+      <td>{{ order['status'] }}</td>
+      <td>{{ order['created_at'] }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">No orders yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
